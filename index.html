@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Builder Criadas V6.2.1.1 Safari</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --card: #fffdf8;
+      --ink: #24201d;
+      --muted: #6f6860;
+      --line: #ded5ca;
+      --accent: #6b7f65;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      padding: 28px 18px 12px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px 36px;
+      display: grid;
+      grid-template-columns: minmax(280px, 430px) 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 30px rgba(40, 30, 20, 0.05);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    select, input, textarea {
+      width: 100%;
+      font: inherit;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+    }
+    select, input {
+      height: 40px;
+      padding: 0 10px;
+    }
+    textarea {
+      min-height: 540px;
+      padding: 14px;
+      resize: vertical;
+      white-space: pre-wrap;
+    }
+    .buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 700;
+      background: var(--ink);
+      color: white;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--accent);
+    }
+    button.light {
+      background: #e7ded2;
+      color: var(--ink);
+    }
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .fallback {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: #f4eadc;
+      color: #4b4138;
+      font-size: 13px;
+    }
+    details {
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Prompt Builder Criadas V6.2.1.1 Safari</h1>
+  <div class="subtitle">Versión estable basada en la última versión funcional. Sin pestañas, sin dependencias externas, con botón Aleatorizar solo en el bloque de generación.</div>
+</header>
+
+<main>
+  <section>
+    <h2>Variables</h2>
+    <div class="grid">
+
+      <div><label for="character">Personaje / referencia</label><input id="character" value="uploaded reference image"></div>
+
+      <div><label for="shot">Encuadre</label><select id="shot">
+        <option>long shot</option><option>medium long shot</option><option selected>medium shot</option><option>medium close-up</option><option>close-up</option><option>big close-up</option>
+      </select></div>
+
+      <div><label for="format">Formato</label><select id="format">
+        <option>portrait 4:5</option><option>portrait 2:3</option><option selected>portrait 3:4</option><option>cinematic 16:9</option><option>square 1:1</option><option>vertical story 9:16</option><option>horizontal editorial 3:2</option>
+      </select></div>
+
+      <div><label for="fabric">Tejido</label><select id="fabric">
+        <option selected>subtle visible micro-striped housekeeping fabric</option><option>solid cotton twill</option><option>milleraies stripes</option><option>bengal stripes</option><option>gingham cotton</option><option>oxford cotton</option><option>brushed cotton</option><option>matte linen blend</option><option>textured chambray</option><option>fine herringbone cotton</option>
+      </select></div>
+
+      <div><label for="primaryColor">Color principal vestido</label><select id="primaryColor">
+        <option>dusty blue</option><option>dusty rose</option><option selected>sage green</option><option>muted olive</option><option>warm taupe</option><option>pale beige</option><option>charcoal grey</option><option>navy blue</option><option>dusty terracotta</option><option>cream white</option><option>dusty mustard yellow</option><option>dusty teal</option><option>desert sand</option><option>dusty caramel</option>
+      </select></div>
+
+      <div><label for="secondaryColor">Color secundario</label><select id="secondaryColor">
+        <option selected>white</option><option>ivory</option><option>pale grey</option><option>cream</option><option>navy</option><option>soft blue</option>
+      </select></div>
+
+      <div><label for="pipingColor">Color piping del uniforme</label><select id="pipingColor">
+        <option selected>white piping</option><option>navy piping</option><option>cream piping</option><option>pale blue piping</option><option>soft grey piping</option>
+      </select></div>
+
+      <div><label for="apron">Tipo de delantal</label><select id="apron">
+        <option selected>minimalist half apron</option><option>full bib apron</option>
+      </select></div>
+
+      <div><label for="halfApronPiping">Color piping half apron</label><select id="halfApronPiping">
+        <option selected>sage green piping</option><option>dusty blue piping</option><option>dusty rose piping</option><option>muted olive piping</option><option>warm taupe piping</option><option>charcoal grey piping</option><option>navy piping</option><option>cream piping</option><option>white piping</option><option>dusty teal piping</option>
+      </select></div>
+
+      <div><label for="location">Escenario</label><select id="location">
+        <option>formal dining room</option><option selected>grand salon</option><option>luxury kitchen</option><option>aristocratic library</option><option>luxury terrace</option><option>service corridor</option><option>master suite</option><option>service bedroom</option><option>marble bathroom</option><option>service Three-quarter bathroom</option><option>private garden</option><option>laundry room</option><option>pantry</option><option>staircase</option><option>dressing room</option><option>breakfast room</option><option>silverware room</option>
+      </select></div>
+
+      <div><label for="activity">Tarea</label><select id="activity">
+        <option>standing awaiting instructions</option><option>preparing breakfast</option><option>polishing silverware</option><option>carrying folded towels</option><option>changing bed linens</option><option>cleaning marble countertop</option><option>opening curtains</option><option>serving dinner</option><option>arranging flowers</option><option>walking through service corridor</option><option selected>tidy cushions, magazines, throws</option><option>organizing wardrobe</option><option>preparing guest room</option><option>collecting the newspaper from the mailbox at the front gate</option><option>checking pantry inventory</option><option>answering house intercom</option><option>cleaning chandelier</option><option>vacuuming staircase</option><option>inspecting wine glasses before dinner</option><option>lighting candles before dinner</option>
+      </select></div>
+
+      <div><label for="pose">Postura</label><select id="pose">
+        <option selected>standing upright</option><option>walking</option><option>seated</option><option>kneeling</option><option>crouching</option><option>bending forward</option><option>reaching upward</option><option>leaning against furniture</option><option>carrying weight</option><option>one foot on step ladder</option>
+      </select></div>
+
+      <div><label for="gaze">Mirada</label><select id="gaze">
+        <option>looking at camera</option><option selected>looking down</option><option>looking at object in hands</option><option>looking through window</option><option>looking toward doorway</option><option>looking over shoulder</option><option>eyes closed briefly</option><option>looking at pet</option><option>looking toward employer</option>
+      </select></div>
+
+      <div><label for="orientation">Orientación corporal</label><select id="orientation">
+        <option>facing camera</option><option>three-quarter left</option><option selected>three-quarter right</option><option>full profile left</option><option>full profile right</option><option>back view</option><option>over-the-shoulder</option><option>twisting torso while working</option>
+      </select></div>
+
+      <div><label for="composition">Composición</label><select id="composition">
+        <option>centered composition</option><option>left third</option><option selected>right third</option><option>foreground</option><option>background</option><option>framed by doorway</option><option>reflected in mirror</option><option>partially obscured by furniture</option>
+      </select></div>
+
+      <div><label for="camera">Perspectiva de cámara</label><select id="camera">
+        <option selected>eye level</option><option>low angle</option><option>high angle</option><option>top down</option><option>floor level</option><option>over shoulder</option><option>through doorway</option><option>through mirror reflection</option><option>hidden observer perspective</option>
+      </select></div>
+
+      <div><label for="light">Luz</label><select id="light">
+        <option selected>early morning light</option><option>golden hour</option><option>overcast daylight</option><option>evening lamp light</option><option>mixed natural and artificial light</option><option>candlelight during formal dinner</option><option>strong window backlight</option><option>soft diffused light</option>
+      </select></div>
+
+      <div><label for="emotion">Estado emocional</label><select id="emotion">
+        <option selected>neutral professional</option><option>concentrated</option><option>slightly tired</option><option>satisfied after finishing task</option><option>concerned</option><option>attentive</option><option>calm</option><option>reflective</option>
+      </select></div>
+
+      <div><label for="age">Edad aparente</label><input id="age" value="realistic adult woman, age consistent with uploaded reference"></div>
+      <div><label for="makeup">Maquillaje</label><select id="makeup"><option selected>minimal or no makeup</option><option>no makeup</option><option>very subtle natural grooming</option></select></div>
+      <div><label for="jewelry">Joyería</label><select id="jewelry"><option selected>none</option><option>small pearl earrings</option><option>small gold hoop earrings</option><option>simple wedding band only</option></select></div>
+    </div>
+
+    <div class="buttons">
+      <button type="button" id="generateBtn">Generar prompt</button>
+      <button type="button" id="randomBtn" class="secondary">Aleatorizar</button>
+      <button type="button" id="copyBtn" class="light">Copiar</button>
+    </div>
+    <div id="status" class="status">Si ves esta frase, el HTML se ha cargado. Pulsa “Generar prompt”.</div>
+    <div class="fallback">
+      Si los botones no responden dentro del visor de ChatGPT/iPhone, guarda el archivo en Archivos y ábrelo con Safari o Chrome. Las variables son HTML puro y deben verse siempre aunque JavaScript esté bloqueado.
+    </div>
+  <label>Rol del segundo personaje
+<select id="secondaryRole">
+<option value="none">Sin segundo personaje</option>
+<option value="lady of the house">Señora de la casa</option>
+<option value="maid">Criada / servicio doméstico</option>
+<option value="senior maid">Criada principal / supervisora</option>
+<option value="junior maid">Criada joven / aprendiz</option>
+<option value="family member">Miembro de la familia</option>
+<option value="guest">Invitado/a</option>
+<option value="delivery person">Repartidor/a</option>
+<option value="supplier">Proveedor / externo</option>
+<option value="maintenance worker">Técnico / mantenimiento</option>
+<option value="gardener">Jardinero/a</option>
+<option value="chauffeur">Chófer</option>
+<option value="dog groomer">Peluquero/a canino/a</option>
+<option value="veterinarian">Veterinario/a</option>
+</select>
+</label>
+<p class="small"><strong>V6.2.1:</strong> rol secundario ampliado y probado sobre la base Safari estable.</p>
+</section>
+
+  <section>
+    <h2>Prompt generado</h2>
+    <textarea id="output">Pulsa “Generar prompt”.</textarea>
+    <details>
+      <summary>Prompt base fijo incluido</summary>
+      <p class="small">La app combina tus variables con un bloque fijo de realismo, uniforme, construcción, piel, entorno, fotografía y negativos.</p>
+    </details>
+  </section>
+</main>
+
+<script>
+(function () {
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { var el = byId(id); return el ? el.value : ""; }
+
+  var locationDescriptions = {
+    "formal dining room": "Elegant aristocratic dining room inside a wealthy European residence: long dining table, warm ambient lighting, refined classical decoration, muted luxury palette, polished wood, soft shadows, quiet formal atmosphere.",
+    "grand salon": "Refined luxury salon inspired by wealthy French and Spanish residences: large windows, warm natural light, understated aristocratic decoration, elegant furniture, quiet wealthy atmosphere, refined contemporary luxury.",
+    "luxury kitchen": "Professional luxury residential kitchen: marble countertops, muted cabinetry, brass details, warm practical lighting, realistic domestic workspace, subtle signs of active household use.",
+    "aristocratic library": "Quiet refined library inside a wealthy European private residence: dark wood bookshelves, warm lamp lighting, muted elegant tones, leather textures, intellectual aristocratic atmosphere.",
+    "luxury terrace": "Elegant private terrace of a wealthy European residence: stone flooring, refined outdoor furniture, restrained Mediterranean luxury, elegant architectural details, calm atmosphere.",
+    "service corridor": "Private domestic-service corridor inside a luxury residence: narrower functional architecture, subdued lighting, practical storage elements, discreet luxury finishes, realistic staff circulation space.",
+    "master suite": "Large elegant master bedroom suite: luxury textiles, warm indirect lighting, restrained aristocratic elegance, quiet intimate atmosphere.",
+    "service bedroom": "Modest but comfortable live-in housemaid bedroom: double bed, simple practical furniture, muted tones, discreet personal belongings, soft natural lighting, functional simplicity.",
+    "marble bathroom": "Luxury private bathroom: marble surfaces, warm indirect lighting, brass fixtures, understated luxury, calm atmosphere.",
+    "service Three-quarter bathroom": "Small but refined service bathroom with practical domestic-service proportions, clean tile, simple fixtures, realistic lighting and understated luxury finishes.",
+    "private garden": "Elegant private garden belonging to a wealthy European residence: trimmed vegetation, stone pathways, restrained landscaping, soft natural daylight, quiet atmosphere.",
+    "laundry room": "Professional domestic laundry area inside luxury residence: folded linens, practical shelving, realistic service workflow, understated luxury infrastructure.",
+    "pantry": "Orderly luxury-residence pantry with shelves, labeled jars, household supplies, quiet practical service atmosphere.",
+    "staircase": "Elegant staircase inside a wealthy European residence, stone or polished wood steps, refined banister, natural light, realistic service circulation.",
+    "dressing room": "Luxury private dressing room with wardrobes, mirrors, folded garments, subdued elegant lighting, realistic domestic-service use.",
+    "breakfast room": "Intimate wealthy European breakfast room with small table, porcelain, morning light, restrained aristocratic comfort.",
+    "silverware room": "Practical silverware room with cabinets, polished trays, cutlery storage, muted lighting, realistic formal-service preparation."
+  };
+
+  var fabricDescriptions = {
+    "subtle visible micro-striped housekeeping fabric": "Ultra realistic fine-striped housekeeping uniform fabric with clearly visible but restrained milleraies-inspired vertical micro stripes. Soft fine vertical stripes, evenly spaced, low-contrast stripe separation, subtle woven stripe depth, realistic textile scale, matte polyester blend, smooth structured drape, crisp ironed appearance, stripe spacing approximately 1–2 mm visual scale. Domestic, realistic, contemporary, European, professional, understated.",
+    "solid cotton twill": "Ultra realistic solid cotton twill fabric texture, tightly woven diagonal twill weave, matte cotton surface, durable workwear textile appearance, subtle structured folds, realistic medium-weight cotton drape, perfectly ironed fabric.",
+    "milleraies stripes": "Ultra realistic milleraies stripe cotton fabric texture, extremely fine alternating vertical pinstripes, refined woven cotton realism, matte surface, crisp structured folds, subtle textile depth, realistic stripe spacing.",
+    "bengal stripes": "Ultra realistic bengal stripe cotton fabric texture, classic medium-width vertical woven stripes, refined European uniform textile, crisp cotton structure, subtle matte finish, realistic stripe rhythm.",
+    "gingham cotton": "Ultra realistic gingham cotton fabric texture, small woven check pattern, balanced two-tone cotton weave, matte lightweight cotton appearance, realistic domestic textile structure.",
+    "oxford cotton": "Ultra realistic oxford cotton fabric texture, basket-weave cotton structure, slightly textured matte surface, refined professional shirting textile, realistic woven depth.",
+    "brushed cotton": "Ultra realistic brushed cotton fabric texture, softly raised surface fibers, warm matte textile appearance, realistic brushed weave texture, gentle natural folds.",
+    "matte linen blend": "Ultra realistic matte linen blend fabric texture, natural woven irregularities, subtle slub texture, breathable structured textile appearance, dry matte finish.",
+    "textured chambray": "Ultra realistic textured chambray cotton fabric texture, subtle heathered weave effect, softly irregular yarn coloration, lightweight woven cotton realism.",
+    "fine herringbone cotton": "Ultra realistic fine herringbone cotton fabric texture, delicate zigzag woven pattern, refined tailored textile realism, matte cotton surface."
+  };
+
+  function framingBlock(shot) {
+    if (shot === "long shot") return "LONG SHOT: full body visible from head to shoes. Entire housekeeping uniform fully visible, including full skirt length, apron proportions, stockings and white housekeeping shoes. Conservative mid-knee hemline clearly visible.";
+    if (shot === "medium long shot") return "MEDIUM LONG SHOT: framed approximately from knees or mid-thigh upward. Visible skirt continuation must imply a hemline reaching mid-knee or slightly below.";
+    if (shot === "medium shot") return "MEDIUM SHOT: framed approximately from upper thighs upward. Prioritize face, torso, apron upper section and hand visibility when naturally positioned. Preserve realistic garment continuation below frame.";
+    if (shot === "medium close-up") return "MEDIUM CLOSE-UP: framed approximately from chest upward. Focus on collar construction, piping details, button alignment, realistic textile rendering and restrained expression.";
+    if (shot === "close-up") return "CLOSE-UP: portrait framing from shoulders upward. Focus on realistic facial anatomy, skin texture, subtle asymmetry, natural expression and collar visibility.";
+    return "BIG CLOSE-UP: extreme facial close-up. Focus on pores, acne, subtle imperfections, realistic eyes, natural asymmetry and documentary realism. Only minimal garment visibility.";
+  }
+
+  function apronBlock(apron) {
+    if (apron === "full bib apron") {
+      return "FULL BIB APRON: large traditional European bib apron, crisp matte white cotton, large rectangular bib panel, broad shoulder straps, wide waistband, conservative utilitarian proportions, covering approximately 95% of visible dress front. Exactly two large rectangular patch pockets. Thin inset contrast piping positioned 4–5 cm inward from bib contour, side edges and lower edge. Apron piping color: " + val("halfApronPiping") + ". No lace, ruffles, embroidery, bows or retro maid styling.";
+    }
+    return "MINIMALIST HALF APRON: crisp matte cotton, perfectly symmetrical, straight practical geometry, tied neatly at waist, conservative proportions, covers only lower skirt portion. Apron length ends approximately 5 cm above dress hemline. Thin inset contrast piping positioned 4–5 cm inward from left side, right side and lower edge, never under waistband. Half apron piping color: " + val("halfApronPiping") + ". No lace, frills, bows, embroidery or scalloped edges.";
+  }
+
+  function buildPrompt() {
+    var shot = val("shot");
+    var location = val("location");
+    var fabric = val("fabric");
+    var prompt =
+"Generame la imagen de una criada atendiendo estrictamente a las indicaciones del prompt.\n\n" +
+"A highly realistic professional European housekeeping uniform designed for luxury French and Spanish residences, photographed with documentary-style realism and authentic domestic-service proportions.\n\n" +
+"The uploaded reference image is the primary identity reference for facial structure, age appearance, grooming and hairstyle. Reference: " + val("character") + ".\n\n" +
+"IMAGE VARIABLES:\n" +
+"• Shot type: " + shot + "\n" +
+"• Image format: " + val("format") + "\n" +
+"• Location type: " + location + "\n" +
+"• Current activity: " + val("activity") + "\n" +
+"• Pose: " + val("pose") + "\n" +
+"• Gaze direction: " + val("gaze") + "\n" +
+"• Body orientation: " + val("orientation") + "\n" +
+"• Composition: " + val("composition") + "\n" +
+"• Camera perspective: " + val("camera") + "\n" +
+"• Light: " + val("light") + "\n" +
+"• Emotional state: " + val("emotion") + "\n\n" +
+
+"FRAMING RULE:\n" + framingBlock(shot) + "\n\n" +
+
+"UNIFORM STRUCTURAL LOCK:\n" +
+"Conservative mid-knee housekeeping dress, authentic European domestic-service silhouette, realistic functional tailoring, modest professional fit, gently shaped waist without fashion exaggeration, straight practical skirt structure, realistic garment drape, authentic working-housemaid proportions, structured but practical construction, matte textile appearance, no decorative fashion elements. Neckline must remain modest, practical and utilitarian. Skirt silhouette must remain straight, conservative and functional. Never bodycon, flared fashion silhouette, runway styling or glamour proportions.\n\n" +
+
+"COLLAR LOCK:\n" +
+"Softly rounded open shirt-style collar, moderate collar spread, soft structured construction, thin contrast piping following collar edge, conservative utilitarian proportions.\n\n" +
+
+"SLEEVE LOCK:\n" +
+"Short sleeves, relaxed practical sleeve width, folded clean sleeve hem, thin piping near sleeve edge, realistic housekeeping functionality. No puff sleeves, no tailored fashion sleeves, no exaggerated sleeve volume.\n\n" +
+
+"BUTTON LOCK:\n" +
+"Exactly THREE visible buttons. Classic translucent milky white four-hole buttons, 15 mm diameter, semi-transparent resin, soft pearlescent reflections, smooth round, slightly beveled edges, satin-matte finish, minimalist utilitarian appearance. Buttons aligned vertically from chest to upper waist only.\n\n" +
+
+"FABRIC SYSTEM:\n" +
+"Main fabric type: " + fabric + ".\n" + (fabricDescriptions[fabric] || "") + "\nFabric behavior: matte finish, realistic textile texture, subtle natural folds, perfectly ironed structure, restrained professional appearance, realistic garment weight.\n\n" +
+
+"COLOR SYSTEM:\n" +
+"Primary dress color: " + val("primaryColor") + ". Secondary fabric color: " + val("secondaryColor") + ". Uniform piping color: " + val("pipingColor") + ". Piping must remain thin, subtle, symmetrical, utilitarian, never decorative.\n\n" +
+
+"APRON SYSTEM:\n" +
+"Apron type: " + val("apron") + ".\n" + apronBlock(val("apron")) + "\n\n" +
+
+"STOCKINGS AND FOOTWEAR:\n" +
+"Nude sunkissed semi-transparent stockings with elegant restrained transparency, realistic domestic-service formality, semi-matte appearance. Minimalist white housekeeping slip-on shoes: white canvas textile upper, rounded toe, matte finish, low wedge sole, approximately 4 cm heel height, realistic domestic-service footwear. No luxury shoes, glossy leather, sneakers or fashion footwear.\n\n" +
+
+"MODEL / FACE SYSTEM:\n" +
+"Age range: " + val("age") + ". Skin must show visible pores, fine vellus facial hair, natural oil variation, subtle redness around nose and cheeks, realistic under-eye texture, natural forehead texture, small blemishes, blackheads, acne marks, faint pigmentation irregularities, realistic lip texture, natural skin roughness, realistic neck texture, slightly uneven complexion, faint capillaries and subtle texture transitions. Expression: " + val("emotion") + ". Makeup: " + val("makeup") + ". Jewelry: " + val("jewelry") + ".\n\n" +
+
+"HAIR REFERENCE LOCK:\n" +
+"Hair styling must closely follow the uploaded reference image: hairstyle structure, hair length, hair volume, hair texture, hairline shape, fringe or bangs configuration, tied versus untied state, parting direction and grooming realism. Hairstyle must remain realistic, practical and coherent with professional domestic-service grooming. No reinterpretation, no alternative hairstyle, no glamour restyling.\n\n" +
+
+"BODY PROPORTION LOCK:\n" +
+"Realistic adult body proportions. No fashion-model proportions, exaggerated slimness, elongated limbs, unnaturally narrow waist, oversized eyes, stylized anatomy or glamour posture. Posture must remain natural, practical, restrained and domestic-service realistic.\n\n" +
+
+"ENVIRONMENT SYSTEM:\n" +
+(locationDescriptions[location] || "") + "\nAll environments must feel realistic, lived-in, aristocratic, understated, European, wealthy but restrained, contemporary and functional for domestic service. Never palace fantasy, influencer interiors, fashion campaign environments, excessive glamour or theatrical luxury.\n\n" +
+
+"PHOTOGRAPHY SYSTEM:\n" +
+"Ultra realistic photography, documentary-style realism, 85mm lens compression, shallow depth of field, warm cinematic indoor lighting, soft natural shadows, photorealistic textile rendering, restrained Vogue realism without glamour styling, aristocratic contemporary luxury interior, calm understated atmosphere, high textile detail priority, stripe visibility priority, fabric weave readability, microtexture clarity, realistic woven contrast retention.\n\n" +
+
+"NEGATIVE PROMPT:\n" +
+"NO glamour maid, NO sexy maid, NO fetish maid, NO lace apron, NO frills, NO mini skirt, NO shortened hemline, NO runway styling, NO catwalk silhouette, NO exaggerated waist, NO ultra slim body, NO fashion-model anatomy, NO elongated legs, NO oversized head, NO seductive styling, NO pin-up aesthetics, NO glossy plastic skin, NO latex, NO fishnets, NO beauty retouching, NO CGI look, NO anime, NO cartoon, NO exaggerated femininity, NO fashion campaign styling, NO unrealistic anatomy, NO flat fabric texture, NO invisible stripes, NO overly subtle stripe rendering.";
+    byId("output").value = prompt;
+    byId("status").textContent = "Prompt generado correctamente.";
+  }
+
+  function randomize() {
+    var selects = document.querySelectorAll("select");
+    selects.forEach(function(sel) {
+      if (sel.options.length > 0) {
+        sel.selectedIndex = Math.floor(Math.random() * sel.options.length);
+      }
+    });
+    buildPrompt();
+    byId("status").textContent = "Variables aleatorizadas y prompt generado.";
+  }
+
+  function copyPrompt() {
+    var out = byId("output");
+    out.focus();
+    out.select();
+    try {
+      document.execCommand("copy");
+      byId("status").textContent = "Prompt copiado.";
+    } catch(e) {
+      byId("status").textContent = "No se pudo copiar automáticamente. Selecciona el texto y cópialo manualmente.";
+    }
+  }
+
+  function init() {
+    byId("generateBtn").onclick = buildPrompt;
+    byId("randomBtn").onclick = randomize;
+    byId("copyBtn").onclick = copyPrompt;
+    var controls = document.querySelectorAll("select,input");
+    controls.forEach(function(el) {
+      el.onchange = buildPrompt;
+      el.oninput = buildPrompt;
+    });
+    buildPrompt();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+  function getText(id){
+    var el=document.getElementById(id);
+    if(!el) return "";
+    if(el.options && el.selectedIndex>=0) return el.options[el.selectedIndex].text;
+    return el.value || "";
+  }
+  function enhanceSecondaryRole(){
+    var out=document.getElementById("output");
+    var role=document.getElementById("secondaryRole") || document.getElementById("secondaryCharacterRole");
+    if(!out || !role || !out.value) return;
+    if(out.value.indexOf("SECONDARY CHARACTER ROLE:") !== -1) return;
+    var roleText=getText(role.id);
+    out.value = out.value.replace("HAIRSTYLE:", "SECONDARY CHARACTER ROLE: " + roleText + "\nSECONDARY CHARACTER ROLE LOCK: If the secondary character is a lady, she is the authority figure. If she is a maid, she may wear a domestic-service uniform. External workers must not be styled as family or domestic staff.\n\nHAIRSTYLE:");
+  }
+  document.addEventListener("click", function(e){
+    if(e.target && (e.target.id==="generate" || e.target.id==="generatePrompt")){
+      setTimeout(enhanceSecondaryRole, 50);
+    }
+  }, true);
+  window.addEventListener("load", function(){ setTimeout(enhanceSecondaryRole, 100); });
+})();
+</script>
+
+</body>
+</html>
+
+<!-- V6.2.1 Safari: base estable Safari + rol secundario ampliado. -->
